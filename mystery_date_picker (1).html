@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Vibe Check ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Romantic Dark Mode Typography & Base Palette */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #231429 0%, #120c18 48%, #09070c 100%);
+      color: #f7eef2;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ambient Candlelight / Rose Glow Orbs */
+    .ambient-glow-1 {
+      position: fixed;
+      top: -12%;
+      left: -15%;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(224, 122, 150, 0.16) 0%, rgba(224, 122, 150, 0) 70%);
+      filter: blur(45px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -15%;
+      right: -15%;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(224, 122, 150, 0.08) 45%, transparent 72%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Smooth Card Entrance Animations */
+    @keyframes slideFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card {
+      animation: slideFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle Floating Pulse for Welcome Badge */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-float {
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    /* Velvet Glass Card Surface */
+    .velvet-card {
+      background: linear-gradient(165deg, rgba(34, 23, 41, 0.88) 0%, rgba(20, 14, 26, 0.94) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(244, 162, 184, 0.22);
+      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.75), 0 0 28px -6px rgba(224, 122, 150, 0.15);
+    }
+
+    /* Ticket Perforation Cutouts */
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background-color: #0e0a13;
+      border-radius: 9999px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      border: 1px solid rgba(244, 162, 184, 0.22);
+    }
+
+    .ticket-notch-left {
+      left: -12px;
+    }
+
+    .ticket-notch-right {
+      right: -12px;
+    }
+
+    /* Choice Card Interactive Press */
+    .choice-btn {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Floating Botanical Petals & Burst Canvas Overlay */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center px-4 py-6 sm:py-10 selection:bg-rose-500/30 selection:text-rose-100 relative">
+
+  <!-- Ambient Candlelight Glows -->
+  <div class="ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Ambient Drifting Petals & Celebration Burst Canvas -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Top Minimal Header / Progress Bar -->
+  <header class="w-full max-w-md flex flex-col items-center relative z-10">
+    <div id="progress-wrapper" class="w-full hidden transition-opacity duration-300">
+      <div class="flex justify-end items-center text-xs font-semibold tracking-wider uppercase text-rose-200/60 mb-2 px-1">
+        <span class="text-amber-300/80">Follow Your Instinct</span>
+      </div>
+      <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-400 via-pink-300 to-amber-300 rounded-full transition-all duration-500 ease-out" style="width: 33.33%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Interactive Container -->
+  <main class="w-full max-w-md my-auto py-4 relative z-10">
+    
+    <!-- SCREEN 1: Welcome Screen -->
+    <section id="screen-welcome" class="animate-card velvet-card rounded-3xl p-7 sm:p-9 text-center relative overflow-hidden">
+      <!-- Delicate Center Rose Emblem -->
+      <div class="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-400/10 border border-rose-300/25 text-rose-200 text-xs font-semibold tracking-widest uppercase mb-5 animate-float">
+        <span>🌹</span>
+        <span>Birthday Date Data Collection</span>
+        <span>🌹</span>
+      </div>
+
+      <h1 class="relative z-10 font-serif-display text-4xl sm:text-5xl font-bold tracking-tight text-rose-50 mb-3 leading-tight">
+        Vibe Check for my Sayang :)
+      </h1>
+
+      <p class="relative z-10 text-rose-100/70 text-sm sm:text-base leading-relaxed mb-8 max-w-xs mx-auto">
+        Just go with your gut for each question, don't overthink, and no spoilers!
+      </p>
+
+      <button
+        id="btn-start"
+        type="button"
+        class="relative z-10 w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-rose-300 hover:from-rose-300 hover:to-amber-200 active:scale-[0.98] text-stone-950 font-bold text-base sm:text-lg shadow-lg shadow-rose-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+      >
+        <span>Let's go~</span>
+        <span aria-hidden="true">→</span>
+      </button>
+
+      <p class="relative z-10 text-xs text-rose-200/45 mt-4 tracking-wide">
+        A few quick questions only I promisee 
+      </p>
+    </section>
+
+    <!-- SCREEN 2: Rapid-Fire Rounds (Choice / Filler / Text Input) -->
+    <section id="screen-rounds" class="hidden">
+      <div id="round-card" class="animate-card velvet-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="relative z-10 text-center mb-6">
+          <div class="flex items-center justify-start relative mb-2 min-h-[28px]">
+            <button
+              id="btn-back"
+              type="button"
+              class="hidden text-xs font-semibold text-rose-200/60 hover:text-rose-100 py-1 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-rose-200/15 transition-colors cursor-pointer"
+            >
+              ← Back
+            </button>
+          </div>
+          <h2 id="round-prompt" class="font-serif-display text-2xl sm:text-3xl font-bold text-rose-50">
+            Pick our first activity vibe!
+          </h2>
+        </div>
+
+        <!-- MODE A: Binary Choice (A or B) -->
+        <div id="mode-binary" class="relative z-10">
+          <button
+            id="choice-a"
+            type="button"
+            class="choice-btn w-full group relative flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-rose-400/10 border border-rose-200/20 hover:border-rose-300/60 text-left cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <span id="choice-a-emoji" class="text-2xl sm:text-3xl select-none shrink-0">🏛️</span>
+              <div>
+                <div id="choice-a-title" class="font-bold text-base sm:text-lg text-rose-50 group-hover:text-rose-200 transition-colors">
+                  Ancient Terracotta Labyrinth
+                </div>
+                <div id="choice-a-sub" class="text-xs sm:text-sm text-rose-200/60 mt-0.5">
+                  Escape a sealed tomb before time runs out
+                </div>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/5 border border-rose-200/20 flex items-center justify-center text-rose-200/60 group-hover:border-rose-300 group-hover:bg-rose-300 group-hover:text-stone-950 transition-colors text-xs font-bold shrink-0 ml-2">
+              A
+            </span>
+          </button>
+
+          <!-- Delicate Rose Divider -->
+          <div class="flex items-center justify-center my-3 gap-3">
+            <span class="h-px flex-1 bg-rose-200/15"></span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-rose-300/60">✿ or ✿</span>
+            <span class="h-px flex-1 bg-rose-200/15"></span>
+          </div>
+
+          <button
+            id="choice-b"
+            type="button"
+            class="choice-btn w-full group relative flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-white/[0.04] hover:bg-amber-300/10 border border-rose-200/20 hover:border-amber-300/60 text-left cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <span id="choice-b-emoji" class="text-2xl sm:text-3xl select-none shrink-0">🖼️</span>
+              <div>
+                <div id="choice-b-title" class="font-bold text-base sm:text-lg text-rose-50 group-hover:text-amber-200 transition-colors">
+                  Hidden Renaissance Paintings
+                </div>
+                <div id="choice-b-sub" class="text-xs sm:text-sm text-rose-200/60 mt-0.5">
+                  Uncover layers & decode cryptic art clues
+                </div>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/5 border border-rose-200/20 flex items-center justify-center text-rose-200/60 group-hover:border-amber-300 group-hover:bg-amber-300 group-hover:text-stone-950 transition-colors text-xs font-bold shrink-0 ml-2">
+              B
+            </span>
+          </button>
+        </div>
+
+        <!-- MODE B: Intermission / Filler Card (No choice needed) -->
+        <div id="mode-filler" class="relative z-10 hidden text-center py-2">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-rose-400/15 border border-rose-300/25 flex items-center justify-center text-3xl shadow-inner">
+            🍜
+          </div>
+          <p class="text-rose-100/80 text-sm sm:text-base leading-relaxed mb-6 max-w-xs mx-auto">
+            Right after our first adventure, we'll makan some good food together, all sorted! Just enjoy hehe
+          </p>
+          <button
+            id="btn-filler-next"
+            type="button"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-rose-300 hover:from-rose-300 hover:to-amber-200 active:scale-[0.98] text-stone-950 font-bold text-base shadow-lg shadow-rose-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Okii next question!</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- MODE C: Fill-in-the-Blank Input (Dinner after Museum Date) -->
+        <div id="mode-input" class="relative z-10 hidden">
+          <p class="text-center text-xs sm:text-sm text-rose-200/65 mb-4">
+            Craving a specific cuisine, spot, or vibe? Drop your wish below:
+          </p>
+          <input
+            id="dinner-input"
+            type="text"
+            placeholder="e.g. Ramen, Korean BBQ, pasta, surprise me..."
+            class="w-full px-4 py-4 rounded-2xl bg-white/[0.06] border border-rose-200/25 focus:border-rose-300 focus:outline-none text-rose-50 placeholder-rose-200/35 text-sm sm:text-base mb-4 transition-colors"
+          />
+          <button
+            id="btn-input-next"
+            type="button"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 hover:from-rose-300 hover:to-amber-200 active:scale-[0.98] text-stone-950 font-bold text-base shadow-lg shadow-rose-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Lock In Dinner Pick</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Final Mystery Date Ticket / Summary -->
+    <section id="screen-summary" class="hidden">
+      <div class="animate-card">
+        
+        <!-- Boarding Pass / Velvet Vibe Ticket Card -->
+        <div class="velvet-card rounded-3xl overflow-hidden relative">
+          <!-- Ticket Top Banner -->
+          <div class="relative z-10 bg-gradient-to-r from-[#2c162b] via-[#361a32] to-[#281629] border-b border-rose-300/20 px-6 py-5 flex items-center justify-between overflow-hidden">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-rose-300/80 mb-0.5">
+                Official Birthday Date Pass
+              </p>
+              <h2 class="font-serif-display text-2xl sm:text-3xl font-bold tracking-tight text-rose-50">
+                Mystery Date Pass
+              </h2>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-rose-400/15 border border-rose-300/25 flex items-center justify-center text-2xl">
+              🌹
+            </div>
+          </div>
+
+          <!-- Ticket Body -->
+          <div class="relative z-10 p-6 space-y-3.5">
+            <div class="flex items-center justify-between gap-3 py-3 px-4 rounded-2xl bg-white/[0.04] border border-rose-200/15">
+              <span class="text-xs font-semibold uppercase tracking-wider text-rose-200/55 shrink-0">1. Adventure</span>
+              <span id="summary-room" class="text-sm sm:text-base font-bold text-rose-50 flex items-center justify-end gap-2 text-right">
+                <!-- Populated dynamically -->
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 py-3 px-4 rounded-2xl bg-white/[0.04] border border-rose-200/15">
+              <span class="text-xs font-semibold uppercase tracking-wider text-rose-200/55 shrink-0">2. Timing</span>
+              <span id="summary-slot" class="text-sm sm:text-base font-bold text-rose-50 flex items-center justify-end gap-2 text-right">
+                <!-- Populated dynamically -->
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 py-3 px-4 rounded-2xl bg-white/[0.04] border border-rose-200/15">
+              <span class="text-xs font-semibold uppercase tracking-wider text-rose-200/55 shrink-0">3. Lunch</span>
+              <span class="text-sm sm:text-base font-bold text-rose-50 flex items-center justify-end gap-2 text-right">
+                <span>🍜</span><span>Makan time</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 py-3 px-4 rounded-2xl bg-white/[0.04] border border-rose-200/15">
+              <span class="text-xs font-semibold uppercase tracking-wider text-rose-200/55 shrink-0">4. Afternoon</span>
+              <span id="summary-afternoon" class="text-sm sm:text-base font-bold text-rose-50 flex items-center justify-end gap-2 text-right">
+                <!-- Populated dynamically -->
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 py-3 px-4 rounded-2xl bg-white/[0.04] border border-rose-200/15">
+              <span id="summary-final-label" class="text-xs font-semibold uppercase tracking-wider text-rose-200/55 shrink-0">5. Dinner</span>
+              <span id="summary-final" class="text-sm sm:text-base font-bold text-rose-50 flex items-center justify-end gap-2 text-right">
+                <!-- Populated dynamically -->
+              </span>
+            </div>
+          </div>
+
+          <!-- Optional Final Wind-Down Picker (Only shown if Cozy Indoor Wind-Down was chosen) -->
+          <div id="final-winddown-picker" class="relative z-10 hidden px-6 pb-3">
+            <div class="p-4 rounded-2xl bg-rose-400/10 border border-rose-300/25">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-300/90 text-center mb-3">
+                ✨ One last pick before heading home ✨
+              </p>
+              <div class="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  data-winddown="Grab dinner"
+                  data-emoji="🍽️"
+                  class="winddown-pill py-2.5 px-2 rounded-xl bg-white/[0.06] hover:bg-rose-400/20 border border-rose-200/20 text-xs font-bold text-rose-50 flex flex-col items-center gap-1 transition-all cursor-pointer"
+                >
+                  <span class="text-lg">🍽️</span>
+                  <span>Dinner</span>
+                </button>
+                <button
+                  type="button"
+                  data-winddown="Grab dessert"
+                  data-emoji="🍨"
+                  class="winddown-pill py-2.5 px-2 rounded-xl bg-white/[0.06] hover:bg-rose-400/20 border border-rose-200/20 text-xs font-bold text-rose-50 flex flex-col items-center gap-1 transition-all cursor-pointer"
+                >
+                  <span class="text-lg">🍨</span>
+                  <span>Dessert</span>
+                </button>
+                <button
+                  type="button"
+                  data-winddown="Mystery night stroll"
+                  data-emoji="🌃"
+                  class="winddown-pill py-2.5 px-2 rounded-xl bg-white/[0.06] hover:bg-rose-400/20 border border-rose-200/20 text-xs font-bold text-rose-50 flex flex-col items-center gap-1 transition-all cursor-pointer"
+                >
+                  <span class="text-lg">🌃</span>
+                  <span>Night stroll</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Perforated Divider -->
+          <div class="relative z-10 py-2">
+            <div class="ticket-notch-left"></div>
+            <div class="border-t border-dashed border-rose-200/20 mx-4"></div>
+            <div class="ticket-notch-right"></div>
+          </div>
+
+          <!-- Ticket Footer & Actions -->
+          <div class="relative z-10 p-6 pt-4 text-center">
+            <p class="text-xs sm:text-sm text-rose-100/70 mb-4 leading-relaxed">
+              Screenshot this date pass and send it back so the itinerary stays a surprise!
+            </p>
+
+            <div
+              class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 text-stone-950 font-bold text-base shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2 select-none"
+            >
+              <span>See you on the 9th sayang!</span>
+              <span aria-hidden="true">🌹</span>
+            </div>
+
+            <button
+              id="btn-redo"
+              type="button"
+              class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-rose-200/50 hover:text-rose-200 py-2 px-3 rounded-xl transition-colors cursor-pointer"
+            >
+              <span>↺</span>
+              <span>Redo Picks</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50 bg-[#281729] border border-rose-300/30 text-rose-50 text-sm font-semibold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap"
+  >
+    <span>Copied! Send this to me 🌹</span>
+  </div>
+
+  <!-- Subtle Footer -->
+  <footer class="w-full max-w-md text-center text-[11px] text-rose-200/40 py-2 relative z-10 tracking-wide">
+    ✨ All locations classified until further notice ✨
+  </footer>
+
+  <script>
+    /**
+     * Mystery Date Picker Application Logic
+     * Flow:
+     * 1. Room Theme (Mausoleum vs. Castiglione, spoiler-free)
+     * 2. Room Start Time & Meetup Time (conditional on room choice + lunch peak disclaimer)
+     * 3. Lunch Intermission (filler card about grabbing food)
+     * 4. Afternoon Vibe: Museum Date (free walk around) vs. Cozy Indoor Wind-Down (with snacks & food)
+     * 5a. If Museum Date -> Fill-in-the-blank prompt for where he wants to eat dinner after
+     * 5b. If Cozy Indoor Wind-Down -> Final ticket screen with a 3-way pill selector (Dinner / Dessert / Mystery Night Stroll)
+     */
+    (function () {
+      // Step Definitions
+      const STEPS = {
+        room: {
+          id: 'room',
+          type: 'binary',
+          prompt: 'Pick our first activity vibe!',
+          optionA: {
+            key: 'optionA',
+            label: 'Ancient Terracotta Labyrinth',
+            sub: 'Escape a sealed tomb before time runs out',
+            emoji: '🏛️'
+          },
+          optionB: {
+            key: 'optionB',
+            label: 'Hidden Renaissance Paintings',
+            sub: 'Uncover layers & decode cryptic art clues',
+            emoji: '🖼️'
+          }
+        },
+        slotMausoleum: {
+          id: 'slot',
+          type: 'binary',
+          prompt: 'What time shall we start our first adventure?',
+          disclaimer: 'Heads up: Finishing around 12:15 PM or 1:30 PM puts us right around the weekday lunch peak crowd when we go eat after!',
+          optionA: {
+            key: 'optionA',
+            label: '11:15 AM start',
+            sub: 'Meet at 10:45 AM (30 mins before)',
+            shortSummary: '11:15 AM (Meet 10:45 AM)',
+            emoji: '⏰'
+          },
+          optionB: {
+            key: 'optionB',
+            label: '12:30 PM start',
+            sub: 'Meet at 12:00 PM (30 mins before)',
+            shortSummary: '12:30 PM (Meet 12:00 PM)',
+            emoji: '🕛'
+          }
+        },
+        slotCastiglione: {
+          id: 'slot',
+          type: 'binary',
+          prompt: 'What time shall we start our first adventure?',
+          disclaimer: 'Heads up: Finishing around 11:45 AM or 1:00 PM puts us right in the weekday lunch peak window when we grab food after!',
+          optionA: {
+            key: 'optionA',
+            label: '10:45 AM start',
+            sub: 'Meet at 10:15 AM (30 mins before)',
+            shortSummary: '10:45 AM (Meet 10:15 AM)',
+            emoji: '⏰'
+          },
+          optionB: {
+            key: 'optionB',
+            label: '12:00 PM start',
+            sub: 'Meet at 11:30 AM (30 mins before)',
+            shortSummary: '12:00 PM (Meet 11:30 AM)',
+            emoji: '🕛'
+          }
+        },
+        foodBreak: {
+          id: 'foodBreak',
+          type: 'filler',
+          prompt: 'Makan Time!'
+        },
+        afternoon: {
+          id: 'afternoon',
+          type: 'binary',
+          prompt: 'What’s our afternoon vibe after eating?',
+          optionA: {
+            key: 'optionA',
+            label: 'Slow aesthetic wander',
+            sub: 'Strolling indoors, cool aircon & taking in pretty views',
+            emoji: '✨'
+          },
+          optionB: {
+            key: 'optionB',
+            label: 'Cozy indoor wind-down',
+            sub: 'Relaxing & chilling in a cozy private space',
+            emoji: '🛋️'
+          }
+        },
+        dinnerInput: {
+          id: 'dinnerInput',
+          type: 'input',
+          prompt: 'Where do you want to eat dinner after?'
+        }
+      };
+
+      // Application State
+      let currentStepIndex = 0;
+      const selections = {
+        winddownChoice: null
+      };
+
+      // DOM Elements
+      const screenWelcome = document.getElementById('screen-welcome');
+      const screenRounds = document.getElementById('screen-rounds');
+      const screenSummary = document.getElementById('screen-summary');
+      const roundCard = document.getElementById('round-card');
+
+      const progressWrapper = document.getElementById('progress-wrapper');
+      const progressBar = document.getElementById('progress-bar');
+
+      const btnBack = document.getElementById('btn-back');
+      const roundPrompt = document.getElementById('round-prompt');
+
+      const modeBinary = document.getElementById('mode-binary');
+      const modeFiller = document.getElementById('mode-filler');
+      const modeInput = document.getElementById('mode-input');
+
+      const choiceABtn = document.getElementById('choice-a');
+      const choiceAEmoji = document.getElementById('choice-a-emoji');
+      const choiceATitle = document.getElementById('choice-a-title');
+      const choiceASub = document.getElementById('choice-a-sub');
+
+      const choiceBBtn = document.getElementById('choice-b');
+      const choiceBEmoji = document.getElementById('choice-b-emoji');
+      const choiceBTitle = document.getElementById('choice-b-title');
+      const choiceBSub = document.getElementById('choice-b-sub');
+
+      const btnFillerNext = document.getElementById('btn-filler-next');
+      const dinnerInput = document.getElementById('dinner-input');
+      const btnInputNext = document.getElementById('btn-input-next');
+
+      const summaryRoom = document.getElementById('summary-room');
+      const summarySlot = document.getElementById('summary-slot');
+      const summaryAfternoon = document.getElementById('summary-afternoon');
+      const summaryFinalLabel = document.getElementById('summary-final-label');
+      const summaryFinal = document.getElementById('summary-final');
+      const finalWinddownPicker = document.getElementById('final-winddown-picker');
+      const winddownPills = document.querySelectorAll('.winddown-pill');
+
+      const btnStart = document.getElementById('btn-start');
+      const btnRedo = document.getElementById('btn-redo');
+      const toast = document.getElementById('toast');
+
+      // Inject subtle disclaimer element inside modeBinary for timing warnings
+      const disclaimerBox = document.createElement('div');
+      disclaimerBox.id = 'step-disclaimer';
+      disclaimerBox.className = 'hidden mt-4 p-3.5 rounded-2xl bg-amber-300/10 border border-amber-300/25 text-amber-200/85 text-xs leading-relaxed text-center';
+      modeBinary.appendChild(disclaimerBox);
+
+      /**
+       * Returns the active step sequence based on room choice & afternoon choice
+       */
+      function getStepFlow() {
+        const slotStep = (selections.room && selections.room.key === 'optionB')
+          ? STEPS.slotCastiglione
+          : STEPS.slotMausoleum;
+
+        const base = [STEPS.room, slotStep, STEPS.foodBreak, STEPS.afternoon];
+        if (selections.afternoon && selections.afternoon.key === 'optionA') {
+          base.push(STEPS.dinnerInput);
+        }
+        return base;
+      }
+
+      /**
+       * Renders the current step card (binary choice, filler card, or dinner text input)
+       */
+      function renderRound(index) {
+        const flow = getStepFlow();
+        const total = flow.length;
+        const step = flow[index];
+        if (!step) return;
+
+        // Update progress bar
+        const pct = ((index + 1) / total) * 100;
+        progressBar.style.width = `${pct}%`;
+
+        // Toggle Back button visibility on Step 2+
+        if (index > 0) {
+          btnBack.classList.remove('hidden');
+        } else {
+          btnBack.classList.add('hidden');
+        }
+
+        // Populate header
+        roundPrompt.textContent = step.prompt;
+
+        // Switch UI mode
+        modeBinary.classList.add('hidden');
+        modeFiller.classList.add('hidden');
+        modeInput.classList.add('hidden');
+        disclaimerBox.classList.add('hidden');
+
+        if (step.type === 'binary') {
+          modeBinary.classList.remove('hidden');
+          choiceAEmoji.textContent = step.optionA.emoji;
+          choiceATitle.textContent = step.optionA.label;
+          choiceASub.textContent = step.optionA.sub;
+
+          choiceBEmoji.textContent = step.optionB.emoji;
+          choiceBTitle.textContent = step.optionB.label;
+          choiceBSub.textContent = step.optionB.sub;
+
+          if (step.disclaimer) {
+            disclaimerBox.textContent = step.disclaimer;
+            disclaimerBox.classList.remove('hidden');
+          }
+        } else if (step.type === 'filler') {
+          modeFiller.classList.remove('hidden');
+        } else if (step.type === 'input') {
+          modeInput.classList.remove('hidden');
+          dinnerInput.value = selections.dinnerSpot || '';
+          setTimeout(() => dinnerInput.focus(), 120);
+        }
+
+        // Trigger re-animation on card
+        roundCard.classList.remove('animate-card');
+        void roundCard.offsetWidth;
+        roundCard.classList.add('animate-card');
+      }
+
+      /**
+       * Advances to the next step or transitions to the final ticket
+       */
+      function advanceStep() {
+        const updatedFlow = getStepFlow();
+        if (currentStepIndex < updatedFlow.length - 1) {
+          currentStepIndex++;
+          renderRound(currentStepIndex);
+        } else {
+          showSummary();
+        }
+      }
+
+      /**
+       * Handles selection of Option A or Option B
+       */
+      function handleChoice(optionKey) {
+        const preFlow = getStepFlow();
+        const step = preFlow[currentStepIndex];
+        selections[step.id] = step[optionKey];
+
+        if (step.id === 'room') {
+          // Clear previous slot pick if user went back and switched rooms
+          delete selections.slot;
+        }
+
+        if (step.id === 'afternoon') {
+          if (optionKey === 'optionA') {
+            selections.winddownChoice = null;
+          } else {
+            delete selections.dinnerSpot;
+          }
+        }
+
+        advanceStep();
+      }
+
+      /**
+       * Saves the fill-in-the-blank dinner spot and completes the flow
+       */
+      function handleDinnerSubmit() {
+        const val = dinnerInput.value.trim();
+        selections.dinnerSpot = val || 'Surprise me!';
+        advanceStep();
+      }
+
+      /**
+       * Navigates back to the previous step
+       */
+      function handleBack() {
+        if (currentStepIndex > 0) {
+          currentStepIndex--;
+          renderRound(currentStepIndex);
+        }
+      }
+
+      /**
+       * Updates the visual pill state & ticket row when he picks Dinner / Dessert / Night Stroll on the final page
+       */
+      function selectWinddownOption(label, emoji) {
+        selections.winddownChoice = { label, emoji };
+        summaryFinal.innerHTML = `<span>${emoji}</span><span>${label}</span>`;
+
+        winddownPills.forEach((pill) => {
+          if (pill.dataset.winddown === label) {
+            pill.classList.add('bg-rose-400/30', 'border-rose-300', 'text-white');
+            pill.classList.remove('bg-white/[0.06]', 'border-rose-200/20');
+          } else {
+            pill.classList.remove('bg-rose-400/30', 'border-rose-300', 'text-white');
+            pill.classList.add('bg-white/[0.06]', 'border-rose-200/20');
+          }
+        });
+      }
+
+      /**
+       * Transitions to the final Mystery Date Pass and triggers a rose petal burst
+       */
+      function showSummary() {
+        screenRounds.classList.add('hidden');
+        progressWrapper.classList.add('hidden');
+        screenSummary.classList.remove('hidden');
+
+        summaryRoom.innerHTML = `<span>${selections.room.emoji}</span><span>${selections.room.label}</span>`;
+        summarySlot.innerHTML = `<span>${selections.slot.emoji}</span><span>${selections.slot.shortSummary}</span>`;
+        summaryAfternoon.innerHTML = `<span>${selections.afternoon.emoji}</span><span>${selections.afternoon.label}</span>`;
+
+        if (selections.afternoon.key === 'optionA') {
+          // Museum date path -> show his dinner input
+          finalWinddownPicker.classList.add('hidden');
+          summaryFinalLabel.textContent = '5. Dinner';
+          summaryFinal.innerHTML = `<span>🍽️</span><span>${selections.dinnerSpot}</span>`;
+        } else {
+          // Cozy indoor wind-down path -> show final page 3-way wind-down picker
+          finalWinddownPicker.classList.remove('hidden');
+          summaryFinalLabel.textContent = '5. Evening';
+          if (selections.winddownChoice) {
+            selectWinddownOption(selections.winddownChoice.label, selections.winddownChoice.emoji);
+          } else {
+            // Default highlight to Mystery night stroll so it's ready right away, while letting him tap any of the 3
+            selectWinddownOption('Mystery night stroll', '🌃');
+          }
+        }
+
+        triggerPetalBurst();
+      }
+
+      /**
+       * Starts the quiz from the welcome screen
+       */
+      function startQuiz() {
+        currentStepIndex = 0;
+        screenWelcome.classList.add('hidden');
+        screenSummary.classList.add('hidden');
+        screenRounds.classList.remove('hidden');
+        progressWrapper.classList.remove('hidden');
+        renderRound(0);
+      }
+
+      /**
+       * Resets all selections and returns to Step 1
+       */
+      function resetApp() {
+        Object.keys(selections).forEach((key) => delete selections[key]);
+        selections.winddownChoice = null;
+        dinnerInput.value = '';
+        startQuiz();
+      }
+
+      /**
+       * Copies formatted results to clipboard using iFrame-safe execCommand fallback
+       */
+      function copyResults() {
+        if (!selections.room || !selections.slot || !selections.afternoon) return;
+
+        const lines = [
+          'My Mystery Date Picks 🌹✨',
+          `1. Adventure: ${selections.room.label} ${selections.room.emoji}`,
+          `2. Timing: ${selections.slot.shortSummary} ${selections.slot.emoji}`,
+          `3. Lunch: Makan time 🍜`,
+          `4. Afternoon: ${selections.afternoon.label} ${selections.afternoon.emoji}`
+        ];
+
+        if (selections.afternoon.key === 'optionA') {
+          lines.push(`5. Dinner Wish: ${selections.dinnerSpot} 🍽️`);
+        } else if (selections.winddownChoice) {
+          lines.push(`5. Evening: ${selections.winddownChoice.label} ${selections.winddownChoice.emoji}`);
+        }
+
+        const summaryText = lines.join('\n');
+
+        let copied = false;
+        try {
+          const textArea = document.createElement('textarea');
+          textArea.value = summaryText;
+          textArea.style.position = 'fixed';
+          textArea.style.top = '-9999px';
+          textArea.style.left = '-9999px';
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(textArea);
+        } catch (err) {
+          copied = false;
+        }
+
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summaryText).catch(() => {});
+        }
+
+        showToast();
+      }
+
+      /**
+       * Displays the confirmation toast notification
+       */
+      let toastTimeout;
+      function showToast() {
+        clearTimeout(toastTimeout);
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 2800);
+      }
+
+      // Bind Interactive Event Listeners
+      btnStart.addEventListener('click', startQuiz);
+      choiceABtn.addEventListener('click', () => handleChoice('optionA'));
+      choiceBBtn.addEventListener('click', () => handleChoice('optionB'));
+      btnFillerNext.addEventListener('click', advanceStep);
+      btnInputNext.addEventListener('click', handleDinnerSubmit);
+      dinnerInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleDinnerSubmit();
+        }
+      });
+      winddownPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectWinddownOption(pill.dataset.winddown, pill.dataset.emoji);
+        });
+      });
+      btnBack.addEventListener('click', handleBack);
+      btnRedo.addEventListener('click', resetApp);
+
+      /**
+       * Ambient Drifting Rose Petals + Celebratory Floral Burst Engine
+       */
+      const canvas = document.getElementById('petal-canvas');
+      const ctx = canvas.getContext('2d');
+      let petals = [];
+      let burstPetals = [];
+
+      const PETAL_COLORS = [
+        'rgba(244, 162, 184, 0.48)',
+        'rgba(224, 114, 146, 0.45)',
+        'rgba(251, 207, 232, 0.40)',
+        'rgba(245, 194, 130, 0.36)',
+        'rgba(190, 75, 112, 0.48)'
+      ];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createAmbientPetal(startAtTop = false) {
+        return {
+          x: Math.random() * canvas.width,
+          y: startAtTop ? -20 : Math.random() * canvas.height,
+          w: Math.random() * 8 + 7,
+          h: Math.random() * 5 + 5,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: Math.random() * 0.75 + 0.45,
+          swaySpeed: Math.random() * 0.02 + 0.01,
+          swayOffset: Math.random() * Math.PI * 2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
+        };
+      }
+
+      function initAmbientPetals() {
+        petals = [];
+        const count = Math.min(26, Math.max(14, Math.floor(canvas.width / 35)));
+        for (let i = 0; i < count; i++) {
+          petals.push(createAmbientPetal(false));
+        }
+      }
+
+      function drawPetalShape(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.h);
+        ctx.bezierCurveTo(p.w, -p.h, p.w, p.h, 0, p.h * 1.2);
+        ctx.bezierCurveTo(-p.w, p.h, -p.w, -p.h, 0, -p.h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function triggerPetalBurst() {
+        for (let i = 0; i < 65; i++) {
+          burstPetals.push({
+            x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
+            y: canvas.height * 0.42,
+            w: Math.random() * 10 + 7,
+            h: Math.random() * 6 + 5,
+            vx: (Math.random() - 0.5) * 11,
+            vy: Math.random() * -11 - 3,
+            gravity: 0.24,
+            drag: 0.985,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.14,
+            alpha: 1,
+            color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
+          });
+        }
+      }
+
+      function animatePetals(time) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Update and draw ambient drifting petals
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.x += p.vx + Math.sin(time * p.swaySpeed + p.swayOffset) * 0.45;
+          p.y += p.vy;
+          p.angle += p.spin;
+
+          if (p.y > canvas.height + 24 || p.x < -30 || p.x > canvas.width + 30) {
+            petals[i] = createAmbientPetal(true);
+          }
+          drawPetalShape(p);
+        }
+
+        // Update and draw celebratory burst petals
+        for (let i = burstPetals.length - 1; i >= 0; i--) {
+          const b = burstPetals[i];
+          b.vx *= b.drag;
+          b.vy += b.gravity;
+          b.x += b.vx;
+          b.y += b.vy;
+          b.angle += b.spin;
+          b.alpha -= 0.008;
+
+          if (b.alpha <= 0 || b.y > canvas.height + 30) {
+            burstPetals.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.alpha);
+          drawPetalShape(b);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animatePetals);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        initAmbientPetals();
+        requestAnimationFrame(animatePetals);
+      };
+      if (document.readyState === 'complete') {
+        resizeCanvas();
+        initAmbientPetals();
+        requestAnimationFrame(animatePetals);
+      }
+    })();
+  </script>
+</body>
+</html>
